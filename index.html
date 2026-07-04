@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>샬롯의 다이어리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #1c1c22;
+    --paper: #f6f1e7;
+    --card: #ffffff;
+    --haori-green: #2f4d3a;
+    --haori-black: #1c1c22;
+    --curse-purple: #5b3a8e;
+    --curse-purple-light: #8a6bc2;
+    --ember: #c0392b;
+    --gold: #c9a24b;
+    --line: #e3dbc8;
+    --muted: #8a8375;
+    --danger: #c0392b;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Noto Sans KR', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:60px;
+  }
+  .checker-band{
+    height:26px;
+    width:100%;
+    background-image: repeating-conic-gradient(var(--haori-black) 0% 25%, var(--haori-green) 0% 50%);
+    background-size: 26px 26px;
+  }
+  header{
+    padding:28px 20px 22px;
+    text-align:center;
+    position:relative;
+  }
+  header .eyebrow{
+    font-size:12px;
+    letter-spacing:4px;
+    color:var(--curse-purple);
+    font-weight:700;
+    margin-bottom:6px;
+  }
+  header h1{
+    font-family:'Jua', sans-serif;
+    font-size:34px;
+    margin:0 0 4px;
+    color:var(--ink);
+    letter-spacing:1px;
+  }
+  header .sub{
+    font-size:13px;
+    color:var(--muted);
+  }
+  .datebar{
+    max-width:640px;
+    margin:18px auto 0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+  }
+  .datebar button{
+    border:none;
+    background:var(--ink);
+    color:#fff;
+    width:34px;height:34px;
+    border-radius:50%;
+    font-size:16px;
+    cursor:pointer;
+  }
+  .datebar input[type=date]{
+    font-family:'Noto Sans KR', sans-serif;
+    font-weight:700;
+    border:2px solid var(--ink);
+    border-radius:10px;
+    padding:8px 12px;
+    font-size:14px;
+    background:var(--card);
+  }
+  main{
+    max-width:640px;
+    margin:0 auto;
+    padding:0 18px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+  .card{
+    background:var(--card);
+    border:2px solid var(--ink);
+    border-radius:18px;
+    padding:20px;
+    box-shadow:6px 6px 0 var(--line);
+  }
+  .card h2{
+    font-family:'Jua', sans-serif;
+    font-size:19px;
+    margin:0 0 14px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .card h2 .tag{
+    font-size:11px;
+    background:var(--curse-purple);
+    color:#fff;
+    padding:3px 8px;
+    border-radius:6px;
+    font-family:'Noto Sans KR';
+    font-weight:700;
+    letter-spacing:0.5px;
+  }
+  .breath-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+  }
+  .breath{
+    border:2px solid var(--line);
+    border-radius:14px;
+    padding:12px 6px;
+    text-align:center;
+    cursor:pointer;
+    background:#fff;
+    transition:transform .15s, border-color .15s, background .15s;
+    user-select:none;
+  }
+  .breath .emoji{font-size:26px;display:block;margin-bottom:6px;}
+  .breath .label{font-size:12px;font-weight:700;}
+  .breath.selected{
+    border-color:var(--curse-purple);
+    background:#f2ecfa;
+    transform:translateY(-3px);
+  }
+  .rank-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+  }
+  .stars{
+    display:flex;
+    gap:6px;
+    font-size:30px;
+    cursor:pointer;
+  }
+  .stars span{ color:#ddd; transition:color .1s; }
+  .stars span.on{ color:var(--gold); }
+  .rank-name{
+    font-family:'Jua', sans-serif;
+    font-size:14px;
+    color:var(--curse-purple);
+    background:#f2ecfa;
+    padding:6px 12px;
+    border-radius:10px;
+    white-space:nowrap;
+  }
+  textarea{
+    width:100%;
+    border:2px solid var(--line);
+    border-radius:12px;
+    padding:12px;
+    font-family:'Noto Sans KR', sans-serif;
+    font-size:14px;
+    resize:vertical;
+    min-height:90px;
+    background:#fffdf8;
+  }
+  textarea:focus, input:focus{ outline:2px solid var(--curse-purple); border-color:var(--curse-purple); }
+  .charms{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .charm-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .charm-row .num{
+    width:26px;height:26px;
+    border-radius:50%;
+    background:var(--haori-green);
+    color:#fff;
+    font-size:12px;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+    font-weight:700;
+  }
+  .charm-row input{
+    flex:1;
+    border:2px solid var(--line);
+    border-radius:10px;
+    padding:9px 12px;
+    font-family:'Noto Sans KR';
+    font-size:14px;
+    background:#fffdf8;
+  }
+  .canvas-wrap{
+    border:2px dashed var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    touch-action:none;
+  }
+  canvas{
+    width:100%;
+    display:block;
+    background:#fffdf8;
+    touch-action:none;
+  }
+  .canvas-tools{
+    display:flex;
+    gap:8px;
+    margin-top:10px;
+    flex-wrap:wrap;
+  }
+  .swatch{
+    width:26px;height:26px;
+    border-radius:50%;
+    border:2px solid var(--ink);
+    cursor:pointer;
+  }
+  .canvas-tools button{
+    border:2px solid var(--ink);
+    background:#fff;
+    border-radius:8px;
+    padding:5px 10px;
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+    font-family:'Noto Sans KR';
+  }
+  .save-bar{
+    display:flex;
+    gap:10px;
+  }
+  .save-bar button{
+    flex:1;
+    border:none;
+    border-radius:14px;
+    padding:14px;
+    font-family:'Jua', sans-serif;
+    font-size:16px;
+    cursor:pointer;
+    letter-spacing:1px;
+  }
+  .btn-save{
+    background:var(--haori-green);
+    color:#fff;
+  }
+  .btn-save:active{ transform:scale(0.98); }
+  .status{
+    text-align:center;
+    font-size:12px;
+    color:var(--muted);
+    min-height:16px;
+  }
+  .history-list{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    max-height:220px;
+    overflow-y:auto;
+  }
+  .history-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border:2px solid var(--line);
+    border-radius:10px;
+    padding:8px 12px;
+    cursor:pointer;
+    font-size:13px;
+  }
+  .history-item:hover{ border-color:var(--curse-purple); }
+  .history-item .mini{ color:var(--muted); font-size:11px; }
+  .empty{
+    text-align:center;
+    color:var(--muted);
+    font-size:13px;
+    padding:10px 0;
+  }
+  footer{
+    text-align:center;
+    font-size:11px;
+    color:var(--muted);
+    padding:26px 20px 6px;
+  }
+</style>
+</head>
+<body>
+
+<div class="checker-band"></div>
+
+<header>
+  <div class="eyebrow">DEMON SLAYING × CURSED TECHNIQUE</div>
+  <h1>샬롯의 다이어리</h1>
+  <div class="sub">오늘 하루도 무사히 임무 완료! 🗡️</div>
+  <div class="datebar">
+    <button id="prevDay">‹</button>
+    <input type="date" id="dateInput">
+    <button id="nextDay">›</button>
+  </div>
+</header>
+
+<main>
+
+  <section class="card">
+    <h2>오늘의 호흡법 <span class="tag">기분</span></h2>
+    <div class="breath-grid" id="breathGrid">
+      <div class="breath" data-mood="물의 호흡"><span class="emoji">😌</span><span class="label">물의 호흡</span></div>
+      <div class="breath" data-mood="불의 호흡"><span class="emoji">😆</span><span class="label">불의 호흡</span></div>
+      <div class="breath" data-mood="뇌의 호흡"><span class="emoji">⚡</span><span class="label">뇌의 호흡</span></div>
+      <div class="breath" data-mood="벌레의 호흡"><span class="emoji">🥰</span><span class="label">벌레의 호흡</span></div>
+      <div class="breath" data-mood="짐승의 호흡"><span class="emoji">😤</span><span class="label">짐승의 호흡</span></div>
+      <div class="breath" data-mood="어둠의 호흡"><span class="emoji">😢</span><span class="label">어둠의 호흡</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>오늘의 급수 <span class="tag">평가</span></h2>
+    <div class="rank-row">
+      <div class="stars" id="starRow">
+        <span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span><span data-v="4">★</span><span data-v="5">★</span>
+      </div>
+      <div class="rank-name" id="rankName">아직 평가 전</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>오늘의 임무 기록 <span class="tag">일기</span></h2>
+    <textarea id="missionLog" placeholder="오늘 있었던 일을 자유롭게 적어봐! 학교에서 생긴 일, 재밌었던 순간, 힘들었던 일도 다 괜찮아 ✍️"></textarea>
+  </section>
+
+  <section class="card">
+    <h2>오늘의 부적 3장 <span class="tag">감사</span></h2>
+    <div class="charms">
+      <div class="charm-row"><span class="num">1</span><input type="text" class="charm" placeholder="오늘 감사했던 일 하나"></div>
+      <div class="charm-row"><span class="num">2</span><input type="text" class="charm" placeholder="오늘 감사했던 일 둘"></div>
+      <div class="charm-row"><span class="num">3</span><input type="text" class="charm" placeholder="오늘 감사했던 일 셋"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>낙서장 <span class="tag">그림</span></h2>
+    <div class="canvas-wrap">
+      <canvas id="doodle" width="600" height="300"></canvas>
+    </div>
+    <div class="canvas-tools">
+      <div class="swatch" style="background:#1c1c22" data-color="#1c1c22"></div>
+      <div class="swatch" style="background:#c0392b" data-color="#c0392b"></div>
+      <div class="swatch" style="background:#2f4d3a" data-color="#2f4d3a"></div>
+      <div class="swatch" style="background:#5b3a8e" data-color="#5b3a8e"></div>
+      <div class="swatch" style="background:#c9a24b" data-color="#c9a24b"></div>
+      <button id="clearCanvas">지우기</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="save-bar">
+      <button class="btn-save" id="saveBtn">오늘 기록 저장하기</button>
+    </div>
+    <div class="status" id="statusMsg"></div>
+  </section>
+
+  <section class="card">
+    <h2>지난 기록 <span class="tag">달력</span></h2>
+    <div class="history-list" id="historyList">
+      <div class="empty">불러오는 중...</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>샬롯 전용 다이어리 · 매일 조금씩, 꾸준히 🔥</footer>
+
+<script>
+(function(){
+  const dateInput = document.getElementById('dateInput');
+  const breathGrid = document.getElementById('breathGrid');
+  const starRow = document.getElementById('starRow');
+  const rankName = document.getElementById('rankName');
+  const missionLog = document.getElementById('missionLog');
+  const charms = document.querySelectorAll('.charm');
+  const canvas = document.getElementById('doodle');
+  const ctx = canvas.getContext('2d');
+  const statusMsg = document.getElementById('statusMsg');
+  const historyList = document.getElementById('historyList');
+
+  let selectedMood = '';
+  let selectedStars = 0;
+  let drawColor = '#1c1c22';
+  let drawing = false;
+
+  const ranks = ['','계급: 견습생','계급: 5급','계급: 4급','계급: 2급','계급: 주해(최고급)'];
+
+  function fmt(d){
+    return d.toISOString().slice(0,10);
+  }
+
+  function todayStr(){
+    return fmt(new Date());
+  }
+
+  dateInput.value = todayStr();
+
+  // ---- mood selection ----
+  breathGrid.addEventListener('click', (e)=>{
+    const el = e.target.closest('.breath');
+    if(!el) return;
+    document.querySelectorAll('.breath').forEach(b=>b.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedMood = el.dataset.mood;
+  });
+
+  // ---- star rating ----
+  starRow.addEventListener('click', (e)=>{
+    const el = e.target.closest('span');
+    if(!el) return;
+    selectedStars = parseInt(el.dataset.v);
+    renderStars();
+  });
+  function renderStars(){
+    starRow.querySelectorAll('span').forEach(s=>{
+      s.classList.toggle('on', parseInt(s.dataset.v) <= selectedStars);
+    });
+    rankName.textContent = selectedStars ? ranks[selectedStars] : '아직 평가 전';
+  }
+
+  // ---- canvas setup ----
+  function resizeCanvas(){
+    const ratio = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * ratio;
+    canvas.height = 250 * ratio;
+    ctx.scale(ratio, ratio);
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.lineWidth = 3;
+  }
+  window.addEventListener('resize', ()=>{ /* keep simple, no redraw on resize */ });
+  setTimeout(resizeCanvas, 50);
+
+  function getPos(e){
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return { x: clientX - rect.left, y: clientY - rect.top };
+  }
+  function startDraw(e){
+    drawing = true;
+    const p = getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+    e.preventDefault();
+  }
+  function moveDraw(e){
+    if(!drawing) return;
+    const p = getPos(e);
+    ctx.strokeStyle = drawColor;
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+    e.preventDefault();
+  }
+  function endDraw(){ drawing = false; }
+
+  canvas.addEventListener('mousedown', startDraw);
+  canvas.addEventListener('mousemove', moveDraw);
+  canvas.addEventListener('mouseup', endDraw);
+  canvas.addEventListener('mouseleave', endDraw);
+  canvas.addEventListener('touchstart', startDraw, {passive:false});
+  canvas.addEventListener('touchmove', moveDraw, {passive:false});
+  canvas.addEventListener('touchend', endDraw);
+
+  document.querySelectorAll('.swatch').forEach(sw=>{
+    sw.addEventListener('click', ()=>{ drawColor = sw.dataset.color; });
+  });
+  document.getElementById('clearCanvas').addEventListener('click', ()=>{
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+  });
+
+  // ---- storage helpers ----
+  async function saveEntry(){
+    const dateKey = dateInput.value;
+    const entry = {
+      date: dateKey,
+      mood: selectedMood,
+      stars: selectedStars,
+      text: missionLog.value,
+      charms: Array.from(charms).map(c=>c.value),
+      doodle: canvas.toDataURL('image/png'),
+      savedAt: new Date().toISOString()
+    };
+    try{
+      const result = await window.storage.set('diary:' + dateKey, JSON.stringify(entry), false);
+      if(result){
+        statusMsg.textContent = '저장 완료! 🗡️ (' + dateKey + ')';
+        await refreshHistory();
+      } else {
+        statusMsg.textContent = '저장에 실패했어요. 다시 시도해줘.';
+      }
+    }catch(err){
+      console.error(err);
+      statusMsg.textContent = '저장 중 오류가 발생했어요.';
+    }
+  }
+
+  async function loadEntry(dateKey){
+    try{
+      const result = await window.storage.get('diary:' + dateKey, false);
+      if(result && result.value){
+        const entry = JSON.parse(result.value);
+        applyEntry(entry);
+      } else {
+        clearForm();
+      }
+    }catch(err){
+      clearForm();
+    }
+  }
+
+  function applyEntry(entry){
+    selectedMood = entry.mood || '';
+    selectedStars = entry.stars || 0;
+    missionLog.value = entry.text || '';
+    document.querySelectorAll('.breath').forEach(b=>{
+      b.classList.toggle('selected', b.dataset.mood === selectedMood);
+    });
+    renderStars();
+    charms.forEach((c,i)=>{ c.value = (entry.charms && entry.charms[i]) || ''; });
+    if(entry.doodle){
+      const img = new Image();
+      img.onload = ()=>{
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width/(window.devicePixelRatio||1), canvas.height/(window.devicePixelRatio||1));
+      };
+      img.src = entry.doodle;
+    } else {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+    }
+    statusMsg.textContent = '';
+  }
+
+  function clearForm(){
+    selectedMood = '';
+    selectedStars = 0;
+    missionLog.value = '';
+    document.querySelectorAll('.breath').forEach(b=>b.classList.remove('selected'));
+    renderStars();
+    charms.forEach(c=>c.value = '');
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    statusMsg.textContent = '';
+  }
+
+  async function refreshHistory(){
+    try{
+      const result = await window.storage.list('diary:', false);
+      const keys = (result && result.keys) ? result.keys : [];
+      if(keys.length === 0){
+        historyList.innerHTML = '<div class="empty">아직 저장된 기록이 없어요. 첫 기록을 남겨봐! ✨</div>';
+        return;
+      }
+      const dates = keys.map(k=>k.replace('diary:','')).sort().reverse();
+      historyList.innerHTML = '';
+      for(const d of dates.slice(0,30)){
+        const item = document.createElement('div');
+        item.className = 'history-item';
+        item.innerHTML = '<span>' + d + '</span><span class="mini">불러오기 ›</span>';
+        item.addEventListener('click', ()=>{
+          dateInput.value = d;
+          loadEntry(d);
+        });
+        historyList.appendChild(item);
+      }
+    }catch(err){
+      historyList.innerHTML = '<div class="empty">기록을 불러오지 못했어요.</div>';
+    }
+  }
+
+  document.getElementById('saveBtn').addEventListener('click', saveEntry);
+
+  document.getElementById('prevDay').addEventListener('click', ()=>{
+    const d = new Date(dateInput.value);
+    d.setDate(d.getDate()-1);
+    dateInput.value = fmt(d);
+    loadEntry(dateInput.value);
+  });
+  document.getElementById('nextDay').addEventListener('click', ()=>{
+    const d = new Date(dateInput.value);
+    d.setDate(d.getDate()+1);
+    dateInput.value = fmt(d);
+    loadEntry(dateInput.value);
+  });
+  dateInput.addEventListener('change', ()=>{ loadEntry(dateInput.value); });
+
+  // init
+  renderStars();
+  loadEntry(todayStr());
+  refreshHistory();
+})();
+</script>
+
+</body>
+</html>
